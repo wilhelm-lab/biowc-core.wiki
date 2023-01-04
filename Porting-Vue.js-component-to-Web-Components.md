@@ -32,7 +32,7 @@ const d3 = require('d3')
 import * as d3 from "d3";
 ```
 
-## Props section
+## Props
 
 - Copy props into `static get properties()`
 - Move default values to the `constructor()` function.
@@ -87,7 +87,7 @@ import * as d3 from "d3";
   }
 ```
 
-## Copying methods
+## Methods
 
 - Copy methods below the `render` method
 - Remove commas between methods
@@ -115,7 +115,7 @@ import * as d3 from "d3";
   }
 ```
 
-## Replacing emit methods (NOT TESTED)
+## Emit calls (NOT TESTED)
 
 - Replace `emit` by `CustomEvent` and `dispatchEvent`
 
@@ -142,13 +142,30 @@ import * as d3 from "d3";
   }
 ```
 
+## Watch (NOT TESTED)
 
-- Specify the `updated()` method of the Lit element to start the drawing
-  ```
-  updated() {
-    this.updateScatterPlot()
+- Replace `watch` with `updated()` method
+
+### Vue.js
+```js
+  watch: {
+    expressions1: function () {
+      this.updateScatterPlot()
+    },
+    expressions2: function () {
+      this.updateScatterPlot()
+    }
+  },
+```
+
+### Web components
+```js
+  updated(changedProperties) {
+    if (changedProperties && (changedProperties.has("expressions1") || changedProperties.has("expressions2"))) {
+      this.updateScatterPlot();
+    }
   }
-  ```
+```
 
 ## Replacing d3.select
 
