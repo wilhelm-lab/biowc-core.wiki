@@ -2,14 +2,14 @@
 
 - Copy all HTML code of template into `render()`
 
-### Vue.js
+**Vue.js**
 ```html
 <template>
   <div id="scatterplot" />
 </template>
 ```
 
-### Web components
+**Web components**
 ```js
 render() {
   return html` <div id="scatterplot"></div> `;
@@ -22,12 +22,12 @@ render() {
 
 - Replace `require` by `import`
 
-### Vue.js
+**Vue.js**
 ```js
 const d3 = require('d3')
 ```
 
-### Web components
+**Web components**
 ```js
 import * as d3 from "d3";
 ```
@@ -37,7 +37,7 @@ import * as d3 from "d3";
 - Copy props into `static get properties()`
 - Move default values to the `constructor()` function.
 
-### Vue.js
+**Vue.js**
 ```js
   props: {
     identifier1: {
@@ -59,7 +59,7 @@ import * as d3 from "d3";
   },
 ```
 
-### Web components
+**Web components**
 ```js
   static get properties() {
     return {
@@ -91,14 +91,14 @@ import * as d3 from "d3";
 
 - Make data fields non-attribute properties
 
-### Vue.js
+**Vue.js**
 ```js
   data: () => ({
     expressionsCommon: []
   }),
 ```
 
-### Web components
+**Web components**
 ```js
   static get properties() {
     return {
@@ -121,7 +121,7 @@ import * as d3 from "d3";
 - Remove commas between methods
 - If present, remove the `function()` part in function definitions, e.g. `getExpressionInCommonSamples: function ()` becomes `getExpressionInCommonSamples()`
 
-### Vue.js
+**Vue.js**
 ```js
   methods: {
     updateScatterPlot () {
@@ -132,7 +132,7 @@ import * as d3 from "d3";
     },
 ```
 
-### Web components
+**Web components**
 ```js
   updateScatterPlot() {
     ...
@@ -147,14 +147,14 @@ import * as d3 from "d3";
 
 - Replace `emit` by `CustomEvent` and `dispatchEvent`
 
-### Vue.js
+**Vue.js**
 ```js
   onScatterSelect: function () {
     this.$emit("biowc-scatter-select", this.selectedPoints);
   },
 ```
 
-### Web components
+**Web components**
 ```js
   private onScatterSelect() {
     const selectEvent: ScatterSelectEvent = new CustomEvent(
@@ -174,7 +174,7 @@ import * as d3 from "d3";
 
 - Replace `watch` with `updated()` method
 
-### Vue.js
+**Vue.js**
 ```js
   watch: {
     expressions1: function () {
@@ -186,7 +186,7 @@ import * as d3 from "d3";
   },
 ```
 
-### Web components
+**Web components**
 ```js
   updated(changedProperties) {
     if (changedProperties && (changedProperties.has("expressions1") || changedProperties.has("expressions2"))) {
@@ -199,12 +199,12 @@ import * as d3 from "d3";
 
 - Replace `d3.select()` by going through `this.shadowRoot` first
 
-### Vue.js
+**Vue.js**
 ```js
   d3.select('#scatterplot')
 ```
 
-### Web components
+**Web components**
 ```js
   d3.select(this.shadowRoot).select('#scatterplot')
 ```
@@ -213,7 +213,7 @@ import * as d3 from "d3";
 
 - Copy css into `static get styles()`
 
-### Vue.js
+**Vue.js**
 ```html
 <style>
 .tooltip {
@@ -227,7 +227,7 @@ import * as d3 from "d3";
 </style>
 ```
 
-### Web components
+**Web components**
 ```js
   static get styles() {
     return css`
