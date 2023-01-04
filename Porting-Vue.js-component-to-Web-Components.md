@@ -87,6 +87,34 @@ import * as d3 from "d3";
   }
 ```
 
+## Data (NOT TESTED)
+
+- Make data fields non-attribute properties
+
+### Vue.js
+```js
+  data: () => ({
+    expressionsCommon: []
+  }),
+```
+
+### Web components
+```js
+  static get properties() {
+    return {
+      expressionsCommon: {
+        type: Array,
+        attribute: false,
+      },
+    };
+  }
+
+  constructor() {
+    super();
+    this.expressionsCommon = [];
+  }
+```
+
 ## Methods
 
 - Copy methods below the `render` method
