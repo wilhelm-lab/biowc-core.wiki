@@ -115,8 +115,54 @@ import * as d3 from "d3";
   }
 ```
 
-## Replacing emit methods
+## Replacing emit methods (NOT TESTED)
 
+- Replace `emit` by `CustomEvent` and `dispatchEvent`
+
+### Vue.js
+```js
+  onScatterSelect: function () {
+    this.$emit("biowc-scatter-select", this.selectedPoints);
+  },
+```
+
+### Web components
+```js
+  private onScatterSelect() {
+    const selectEvent: ScatterSelectEvent = new CustomEvent(
+      'biowc-scatter-select',
+      {
+        detail: {
+          selectedPoints: this.selectedPoints,
+        },
+      }
+    );
+
+    this.dispatchEvent(selectEvent);
+  }
+```
+
+
+- Specify the `updated()` method of the Lit element to start the drawing
+  ```
+  updated() {
+    this.updateScatterPlot()
+  }
+  ```
+
+## Replacing d3.select
+
+- Replace `d3.select()` by going through `this.shadowRoot` first
+
+### Vue.js
+```js
+  d3.select('#scatterplot')
+```
+
+### Web components
+```js
+  d3.select(this.shadowRoot).select('#scatterplot')
+```
 
 # Styles section
 
@@ -152,10 +198,10 @@ import * as d3 from "d3";
   }
 ```
 
-## Creating demo
+# Creating a demo page
 
 - Add initialization and passing of properties in `demo/index.html`, e.g.:
-  ```
+  ```js
   const idKey = 'Sample name';
   const valueKey = 'abundance';
   const xLabel = 'abundance Gene_X'
@@ -180,20 +226,4 @@ import * as d3 from "d3";
     `,
     document.querySelector('#demo')
   );
-  ```
-
-- Specify the `updated()` method of the Lit element to start the drawing
-  ```
-  updated() {
-    this.updateScatterPlot()
-  }
-  ```
-
-## Replacing d3.select
-
-- Replace `d3.select('#scatterplot')` by method `this.getMainDiv()`
-  ```
-  getMainDiv() {
-    return d3.select(this.shadowRoot).select('#scatterplot')
-  }
   ```
