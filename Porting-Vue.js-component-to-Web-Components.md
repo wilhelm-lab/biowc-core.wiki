@@ -184,14 +184,15 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 **Web components**
 ```js
   // Typescript throws an error because this.shadowroot does not have the expected type.
-  // We didn't find a way to bypass this yet, so for now you need to suppress the error with the following line:
+  // We didn't find a way to bypass this yet, 
+  // so for now you need to suppress the error with the following line:
   // @ts-ignore
   d3.select(this.shadowRoot).select('#scatterplot')
 ```
 
 # Styles section
 
-- Copy css into `static get styles()`
+- Copy css into a separate styles file and import them into the Web component
 
 **Vue.js**
 ```html
@@ -207,48 +208,30 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 </style>
 ```
 
-**Web components**
+**Web components**  
+*biowc-scatter.css.ts*
 ```js
-  static get styles() {
-    return css`
-      .tooltip {
-        position: absolute;
-        font-size: 12px;
-        width: auto;
-        height: auto;
-        pointer-events: none;
-        background-color: white;
-      }
-    `;
+import { css } from 'lit';
+
+export default css`
+  .tooltip {
+    position: absolute;
+    font-size: 12px;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    background-color: white;
   }
+`;
 ```
 
-# Creating a demo page
+*BiowcScatter.ts*
+```js
+import styles from './biowc-scatter.css';
 
-- Add initialization and passing of properties in `demo/index.html`, e.g.:
-  ```js
-  const idKey = 'Sample name';
-  const valueKey = 'abundance';
-  const xLabel = 'abundance Gene_X'
-  const xValues = [{'Sample name': 'sample1', 'abundance': 1}, 
-                    {'Sample name': 'sample2', 'abundance': 3}, 
-                    {'Sample name': 'sample3', 'abundance': 3}];
-  const yLabel = 'abundance Gene_Y'
-  const yValues = [{'Sample name': 'sample1', 'abundance': 1}, 
-                    {'Sample name': 'sample2', 'abundance': 2}, 
-                    {'Sample name': 'sample3', 'abundance': 3}];
-  render(
-    html`
-      <biowc-scatter
-          .idKey=${idKey}
-          .valueKey=${valueKey}
-          .xLabel=${xLabel}
-          .yLabel=${yLabel}
-          .xValues=${xValues}
-          .yValues=${yValues}>
-        some light-dom
-      </biowc-scatter>
-    `,
-    document.querySelector('#demo')
-  );
-  ```
+...
+export class BiowcScatter extends LitElement {
+  static styles = styles;
+
+...
+```
