@@ -89,7 +89,7 @@ import * as d3 from "d3";
 **Web components**
 ```js
   @property({ attribute: false })
-  valuesInCommon: { id: string; xValue: number; yValue: number }[] = [];
+  expressionsCommon: { id: string; xValue: number; yValue: number }[] = [];
 ```
 
 ## Methods
@@ -133,7 +133,7 @@ import * as d3 from "d3";
 
 **Web components**
 ```js
-  private onScatterSelect() {
+  private _onScatterSelect() {
     const selectEvent: ScatterSelectEvent = new CustomEvent(
       'biowc-scatter-select',
       {
@@ -149,7 +149,8 @@ import * as d3 from "d3";
 
 ## Watch (NOT TESTED)
 
-- Replace `watch` with `updated()` method
+- Replace `watch` with a `lit` lifecycle method, e.g. `updated()` or `firstUpdated()` (need to test individually which applies).
+See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/components/lifecycle/
 
 **Vue.js**
 ```js
