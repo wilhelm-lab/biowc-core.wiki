@@ -77,7 +77,7 @@ import * as d3 from "d3";
 
 ## Data (NOT TESTED)
 
-- Make data fields non-attribute properties
+- Data fields become properties as well
 
 **Vue.js**
 ```js
@@ -88,19 +88,8 @@ import * as d3 from "d3";
 
 **Web components**
 ```js
-  static get properties() {
-    return {
-      expressionsCommon: {
-        type: Array,
-        attribute: false,
-      },
-    };
-  }
-
-  constructor() {
-    super();
-    this.expressionsCommon = [];
-  }
+  @property({ attribute: false })
+  valuesInCommon: { id: string; xValue: number; yValue: number }[] = [];
 ```
 
 ## Methods
