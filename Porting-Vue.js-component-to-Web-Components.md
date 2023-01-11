@@ -183,6 +183,9 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 
 **Web components**
 ```js
+  // Typescript throws an error because this.shadowroot does not have the expected type.
+  // We didn't find a way to bypass this yet, so for now you need to suppress the error with the following line:
+  // @ts-ignore
   d3.select(this.shadowRoot).select('#scatterplot')
 ```
 
