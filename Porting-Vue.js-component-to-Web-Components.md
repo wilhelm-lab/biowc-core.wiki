@@ -166,9 +166,8 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 
 **Web components**
 ```js
-  updated(changedProperties) {
-    if (changedProperties && (changedProperties.has("expressions1") || changedProperties.has("expressions2"))) {
-      this.updateScatterPlot();
+  protected firstUpdated(_changedProperties: PropertyValues) {
+      ...
     }
   }
 ```
