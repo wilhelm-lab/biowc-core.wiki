@@ -11,7 +11,7 @@
 
 **Web components**
 ```js
-render() {
+render(): HTMLTemplateResult {
   return html` <div id="scatterplot"></div> `;
 }
 ```
@@ -34,8 +34,7 @@ import * as d3 from "d3";
 
 ## Props
 
-- Copy props into `static get properties()`
-- Move default values to the `constructor()` function.
+- Convert `Vue` props into `lit` properties:
 
 **Vue.js**
 ```js
@@ -61,30 +60,19 @@ import * as d3 from "d3";
 
 **Web components**
 ```js
-  static get properties() {
-    return {
-      identifier1: {
-        type: String,
-      },
-      identifier2: {
-        type: String,
-      },
-      expressions1: {
-        type: Array,
-      },
-      expressions2: {
-        type: Array,
-      },
-    };
-  }
 
-  constructor() {
-    super();
-    this.identifier1 = '';
-    this.identifier2 = '';
-    this.expressions1 = [];
-    this.expressions2 = [];
-  }
+  @property({ attribute: false })
+  identifier1: string = '';
+
+  @property({ attribute: false })
+  identifier2: string = '';
+
+  @property({ attribute: false })
+  expressions1: { 'Sample name': string; 'Z-score': number}[] = [];
+
+  @property({ attribute: false })
+  expressions2: { 'Sample name': string; 'Z-score': number}[] = [];
+
 ```
 
 ## Data (NOT TESTED)
