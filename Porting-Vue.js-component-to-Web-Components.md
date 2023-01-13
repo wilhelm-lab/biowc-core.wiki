@@ -1,3 +1,5 @@
+In general: Take the scatter plot as an example. The old Vue.js version is in `deprecated-vue-components/src/components/ScatterPlot.vue`, the new Web Component version is in packages/biowc-scatter/src.
+
 # Template section
 
 - Copy all HTML code of template into `render()`
