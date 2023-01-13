@@ -1,4 +1,5 @@
-In general: Take the scatter plot as an example. The old Vue.js version is in `deprecated-vue-components/src/components/ScatterPlot.vue`, the new Web Component version is in packages/biowc-scatter/src.
+In general: Take the scatter plot as an example. The old Vue.js version is in `deprecated-vue-components/src/components/ScatterPlot.vue`, the new Web Component version is in `packages/biowc-scatter/src`.  
+The following are some general rules how to translate from Vue to Web Components. This doesn't mean you have to create every Web Component as an exact reproduction of a Vue component - feel free to start from scratch or using other templates.
 
 # Template section
 
