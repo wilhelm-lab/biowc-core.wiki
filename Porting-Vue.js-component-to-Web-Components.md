@@ -153,13 +153,14 @@ import * as d3 from "d3";
 ```
 
 ## Watch (NOT TESTED)
-`watch` is a Vue hook that is invoked  
+`watch` is a Vue feature that runs code whenever a property changes its value.
 - Replace `watch` with a `lit` lifecycle method, e.g. `updated()` or `firstUpdated()` (need to test individually which applies).
 See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/components/lifecycle/
 
 **Vue.js**
 ```js
   watch: {
+    //This function is invoked when expressions1 changes
     expressions1: function () {
       this.updateScatterPlot()
     },
