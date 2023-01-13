@@ -1,5 +1,7 @@
 In general: Take the scatter plot as an example. The old Vue.js version is in `deprecated-vue-components/src/components/ScatterPlot.vue`, the new Web Component version is in `packages/biowc-scatter/src`.  
-The following are some general rules how to translate from Vue to Web Components. This doesn't mean you have to create every Web Component as an exact reproduction of a Vue component - feel free to start from scratch or using other templates.
+
+The following are some general rules how to translate from Vue to Web Components. This doesn't mean you have to create every Web Component as an exact reproduction of a Vue component - feel free to start from scratch or using other templates.  
+A Vue file always consists of three sections: Template (HTML), Script (JS), and Style (CSS).
 
 # Template section
 
@@ -151,7 +153,7 @@ import * as d3 from "d3";
 ```
 
 ## Watch (NOT TESTED)
-
+`watch` is a Vue hook that is invoked  
 - Replace `watch` with a `lit` lifecycle method, e.g. `updated()` or `firstUpdated()` (need to test individually which applies).
 See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/components/lifecycle/
 
@@ -186,7 +188,7 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 
 **Web components**
 ```js
-  // Typescript throws an error because this.shadowroot does not have the expected type.
+  // Typescript throws an error because this.shadowRoot does not have the expected type.
   // We didn't find a way to bypass this yet, 
   // so for now you need to suppress the error with the following line:
   // @ts-ignore
@@ -238,9 +240,6 @@ export class BiowcScatter extends LitElement {
 
 ...
 ```
-# Create a Demo
- ## Fixtures
 
- ## Storybook
 
 
