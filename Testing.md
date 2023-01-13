@@ -9,4 +9,6 @@ For a tutorial on testing Open Web Components, see https://open-wc.org/docs/test
 
 In addition to the `@open-wc/testing` package, we use [Playwright](https://playwright.dev/) to run your tests in different browsers. Actually, you could also use Playwright to write full-fledged end-to-end tests, so we are not using all of its features here.  
 
-Same as for demoing, please use [Fixtures](https://github.com/wilhelm-lab/biowc-core/wiki/Fixtures) to feed your tests with data.
+Same as for demoing, please use [Fixtures](https://github.com/wilhelm-lab/biowc-core/wiki/Fixtures) to feed your tests with data.  
+
+We have set up [husky](https://typicode.github.io/husky/#/) to run all tests whenever you want to commit code. husky also runs [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/) to clean up and format your code in a consistent manner.
