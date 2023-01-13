@@ -1,1 +1,12 @@
-X
+There are a number of testing tools for Javascript projects, including [Jest](https://jestjs.io/) and [Mocha](https://mochajs.org/). We use `@open-wc/testing`, since it is installed automatically when initializing an Open Web Components project.  
+The syntax for writing tests is easy. For example, to test that a function `sum` can correctly sum up two numbers, you would write something like this: 
+```
+it('can add two numbers together', function () {
+  expect(sum(39,3)).to.equal(42);
+});
+```
+For a tutorial on testing Open Web Components, see https://open-wc.org/docs/testing/testing-package/. Or just check out the existing tests for the Scatter Plot component in `packages/biowc-scatter/test/biowc-scatter.test.ts`.  
+
+In addition to the `@open-wc/testing` package, we use [Playwright](https://playwright.dev/) to run your tests in different browsers. Actually, you could also use Playwright to write full-fledged end-to-end tests, so we are not using all of its features here.  
+
+Same as for demoing, please use [Fixtures](https://github.com/wilhelm-lab/biowc-core/wiki/Fixtures) to feed your tests with data.
