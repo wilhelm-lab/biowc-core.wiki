@@ -12,4 +12,4 @@ Here's a rough idea of what your component should be able to do before you merge
 * The plot should be **downloadable** (see [here](https://github.com/wilhelm-lab/biowc-core/wiki/The-Download-Button))
 * If applicable, add **tooltips**
 * Each component must be [**unit-tested**](https://github.com/wilhelm-lab/biowc-core/wiki/Testing).
-* Each component must include a **demo** in our repositories' [Storybook](https://github.com/wilhelm-lab/biowc-core/wiki/Storybook).
+* Each component must include a **demo** in our repositories' [Storybook](https://github.com/wilhelm-lab/biowc-core/wiki/Storybook) (`stories` folder).
