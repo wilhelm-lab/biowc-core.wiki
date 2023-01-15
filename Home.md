@@ -1,4 +1,4 @@
-## Welcome to the biowc-core wiki!
+## Welcome to the BioWC-core wiki!
 
 
 <p align="center">
