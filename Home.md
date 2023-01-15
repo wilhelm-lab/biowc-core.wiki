@@ -7,4 +7,4 @@
 
 Documentation and examples for open web components standard: https://open-wc.org/guides/developing-components/code-examples/
 
-(Image created with the assistance of DALL·E 2)
+(Image created with the assistance of [Midjourney](https://midjourney.com/))
