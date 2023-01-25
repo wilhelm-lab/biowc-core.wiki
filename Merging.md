@@ -1,0 +1,1 @@
+You don't need to solve merge conflicts in package-lock.json on your own. Just run `npm i` and it will auto-resolve.
