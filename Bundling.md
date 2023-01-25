@@ -1,0 +1,1 @@
+Find out what dependencies are responsible for the bundle's size: https://chrisbateman.github.io/webpack-visualizer/
