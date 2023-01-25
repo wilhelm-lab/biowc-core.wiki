@@ -1,13 +1,39 @@
-Find out what dependencies are responsible for the bundle's size: https://chrisbateman.github.io/webpack-visualizer/
+# Create a standalone bundle for your component
 
-
-1. Add `"bundle": "webpack --mode production",` to the scripts section of your package.json.
-2. At the bottom of your package.json, add the following two entries to tell unpkg.com which file to serve by default:
+1. To the scripts section of your component's package.json add the following line:
+   ```js
+   "bundle": "webpack --mode production"
    ```
+2. At the bottom of your package.json, add the following two entries to tell unpkg.com which file to serve by default:
+   ```js
    "files": [
      "dist/bundle.js"
    ],
    "unpkg": "dist/bundle.js"
+   ```
+3. Create a new file `webpack.config.js` in the package root directory and add the following lines (replace `<component>` by the name of your component):
+   ```js
+    const path = require('path');
+
+    module.exports = {
+      entry: './src/biowc-<component>.ts',
+      module: {
+        rules: [
+          {
+            test: /\.tsx?$/,
+            use: 'ts-loader',
+            exclude: /node_modules/,
+          },
+        ],
+      },
+      resolve: {
+        extensions: ['.tsx', '.ts', '.js'],
+      },
+      output: {
+        filename: 'bundle.js',
+        path: path.resolve(__dirname, 'dist'),
+      }
+    };
    ```
 3. Run `npm run bundle` to build the bundled package
 4. Run `npm version [major|minor|patch]` to bump the package version
@@ -44,3 +70,10 @@ You can now directly import the package in plain HTML:
 ```
 
 Note the `type="module"` attribute and the fact that you have to include the package after using the component.
+
+# Useful tools and documentation
+
+- https://unpkg.com/
+- https://webpack.js.org/concepts/
+- Find out what dependencies are responsible for the bundle's size: https://chrisbateman.github.io/webpack-visualizer/
+
