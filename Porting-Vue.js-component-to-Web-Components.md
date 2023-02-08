@@ -82,12 +82,13 @@ import * as d3 from "d3";
 
 ## Data (NOT TESTED)
 
-- Data fields become properties as well
+- Data fields become either properties or just class members (usually class members should be fine, you shouldn't access data from the outside)
 
 **Vue.js**
 ```js
   data: () => ({
-    expressionsCommon: []
+    expressionsCommon: [],
+    myInternalDatum: ''
   }),
 ```
 
@@ -95,6 +96,8 @@ import * as d3 from "d3";
 ```js
   @property({ attribute: false })
   expressionsCommon: { id: string; xValue: number; yValue: number }[] = [];
+
+  myInternalDatum: string = '';
 ```
 
 ## Methods
