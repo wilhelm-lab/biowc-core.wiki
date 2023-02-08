@@ -187,6 +187,11 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 ```js
   protected updated(_changedProperties: PropertyValues) {
       ...
+      //Do smth. like this (haven't tested)
+      if('expressions1' in _changedProperties){
+          this.updateScatterPlot()
+      } 
+      ...
       //All lifecycle methods need to call the super method, make sure you don't forget that!
       //If you are using an IDE, it will remind you of this ;-)
       super.updated(_changedProperties);
