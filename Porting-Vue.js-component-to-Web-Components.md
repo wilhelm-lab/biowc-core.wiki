@@ -202,6 +202,8 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 ## Replacing d3.select
 
 - Replace `d3.select()` by going through `this.shadowRoot` first
+- We have the convention in our BioWC to set up a method `_getMainDiv` that does this
+
 
 **Vue.js**
 ```js
@@ -210,12 +212,18 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 
 **Web components**
 ```js
-  // Typescript throws an error because this.shadowRoot does not have the expected type.
-  // We didn't find a way to bypass this yet, 
-  // so for now you need to suppress the error with the following line:
-  // @ts-ignore
-  d3.select(this.shadowRoot).select('#scatterplot')
+
+    private _getMainDiv() {
+      // Typescript throws an error because this.shadowRoot does not have the expected type.
+      // We didn't find a way to bypass this yet, 
+      // so for now you need to suppress the error with the following line:
+      // @ts-ignore
+      return d3.select(this.shadowRoot).select<SVGElement>('#scatterplot');
+  }
+
 ```
+
+
 
 # Styles section
 
