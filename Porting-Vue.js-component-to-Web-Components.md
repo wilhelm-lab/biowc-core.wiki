@@ -138,7 +138,8 @@ In the example below, assume we are inside a class called `BiowcMyComponent`:
 ## Emit calls
 
 - Replace `emit` by `CustomEvent` and `dispatchEvent`
-- Consider setting `bubbles` or `cancelable` flags (see here: https://developer.mozilla.org/en-US/docs/Web/API/Event)
+- Put any payload into the `detail` key of the `eventInitDict`
+- Consider setting flags such as `bubbles` or `cancelable` (see here: https://developer.mozilla.org/en-US/docs/Web/API/Event)
 
 **Vue.js**
 ```js
@@ -153,6 +154,7 @@ In the example below, assume we are inside a class called `BiowcMyComponent`:
     const selectEvent: ScatterSelectEvent = new CustomEvent(
       'biowc-scatter-select',
       {
+        bubbles: true,
         detail: {
           selectedPoints: this.selectedPoints,
         },
@@ -165,7 +167,7 @@ In the example below, assume we are inside a class called `BiowcMyComponent`:
 
 ## Watch
 `watch` is a Vue feature that runs code whenever a property changes its value.
-- Replace `watch` with a `lit` lifecycle method, e.g. `updated()` or `firstUpdated()` (need to test individually which applies).
+- Replace `watch` with a `lit` lifecycle method, e.g. `updated()` or `firstUpdated()` (need to decide individually which one applies).
 See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/components/lifecycle/
 
 **Vue.js**
@@ -183,8 +185,11 @@ See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/com
 
 **Web components**
 ```js
-  protected firstUpdated(_changedProperties: PropertyValues) {
+  protected updated(_changedProperties: PropertyValues) {
       ...
+      //All lifecycle methods need to call the super method, make sure you don't forget that!
+      //If you are using an IDE, it will remind you of this ;-)
+      super.updated(_changedProperties);
     }
   }
 ```
