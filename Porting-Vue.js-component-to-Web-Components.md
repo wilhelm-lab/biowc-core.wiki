@@ -135,9 +135,10 @@ In the example below, assume we are inside a class called `BiowcMyComponent`:
   }
 ```
 
-## Emit calls (NOT TESTED)
+## Emit calls
 
 - Replace `emit` by `CustomEvent` and `dispatchEvent`
+- Consider setting `bubbles` or `cancelable` flags (see here: https://developer.mozilla.org/en-US/docs/Web/API/Event)
 
 **Vue.js**
 ```js
@@ -162,7 +163,7 @@ In the example below, assume we are inside a class called `BiowcMyComponent`:
   }
 ```
 
-## Watch (NOT TESTED)
+## Watch
 `watch` is a Vue feature that runs code whenever a property changes its value.
 - Replace `watch` with a `lit` lifecycle method, e.g. `updated()` or `firstUpdated()` (need to test individually which applies).
 See here for an overview of `lit` lifecycle methods: https://lit.dev/docs/v1/components/lifecycle/
