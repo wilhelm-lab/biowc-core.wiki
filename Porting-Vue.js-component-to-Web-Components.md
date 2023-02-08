@@ -80,7 +80,7 @@ import * as d3 from "d3";
 
 ```
 
-## Data (NOT TESTED)
+## Data
 
 - Data fields become either properties or just class members (usually class members should be fine, you shouldn't access data from the outside)
 
@@ -105,6 +105,7 @@ import * as d3 from "d3";
 - Copy methods below the `render` method
 - Remove commas between methods
 - If present, remove the `function()` part in function definitions, e.g. `getExpressionInCommonSamples: function ()` becomes `getExpressionInCommonSamples()`
+- Consider making methods `private` or `static`. In most cases methods can be `private`. If they don't use object attributes (aka `this` does not appear in the method body), they should be `static`. A static method needs to be invoked via the class name instead of `this`.  In the example below, assume we are in a class called `BiowcMyComponent`
 
 **Vue.js**
 ```js
@@ -114,16 +115,21 @@ import * as d3 from "d3";
     },
     getExpressionInCommonSamples: function () {
       ...
+      this.updateScatterPlot()
+      ...
     },
 ```
 
 **Web components**
 ```js
-  updateScatterPlot() {
+  private static _updateScatterPlot() {
     ...
+
   }
 
-  getExpressionInCommonSamples() {
+  private getExpressionInCommonSamples() {
+    ...
+    BiowcMyComponent._updateScatterPlot()
     ...
   }
 ```
