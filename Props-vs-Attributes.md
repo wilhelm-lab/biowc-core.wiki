@@ -54,4 +54,8 @@ Here's the results of both of these experiments:
 
 Takeaway:   
 1. As expected, using a class member as a property is not a good idea because even though it is reactive when bound with `.prop`, the `lit` hooks are never invoked. 
-2. Declaring as attribute and not using `.prop` seems to behave identical to declaring as property and using `.prop`. I think there _are_ some differences, if they
+2. Declaring as attribute and not using `.prop` behaves identical to declaring as property and using `.prop`, at least in these experiments. The only difference I could observe so fart is if I don't use `.prop`, the variables show up in the HTML tree:
+![image](https://user-images.githubusercontent.com/22984706/218069916-03fa9467-57f2-4eec-a165-7dfc927c9d53.png)
+Whereas if I do use `.prop`, they are not there:
+![image](https://user-images.githubusercontent.com/22984706/218070228-9d339dd3-f7c0-4ee8-b1de-1cdd1488ac8b.png)
+I am not sure what implications this has, will update this page if I find out ;-)
