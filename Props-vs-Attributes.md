@@ -31,8 +31,8 @@ And using the `prop` modifier:
 ```
 I first tested whether the binding worked, so if the `default` value in the WebComponent gets replaced when first rendering it.  
 Then I tried to trigger updates in the values by changing the value of `debugVar` in the Vue Component.  
-Lastly, I tried to set the values explicitly using 
-Here's the results of both of these experiments: 
+Lastly, I tried to set the values explicitly using `document.getElementById`.  
+Here's the results of these experiments: 
 
 
 
@@ -58,4 +58,4 @@ Takeaway:
 ![image](https://user-images.githubusercontent.com/22984706/218069916-03fa9467-57f2-4eec-a165-7dfc927c9d53.png)  
 Whereas if I do use `.prop`, they are not there:
 ![image](https://user-images.githubusercontent.com/22984706/218070228-9d339dd3-f7c0-4ee8-b1de-1cdd1488ac8b.png)  
-I am not sure what implications this has, will update this page if I find out ;-)
+I am not sure what implications this has, will update this page if I find out ;-) For now I will just always use `.prop` and set `attribute: false`.
