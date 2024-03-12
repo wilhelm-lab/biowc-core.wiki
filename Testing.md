@@ -10,6 +10,7 @@ Examples/tutorials:
 - Official tutorial: https://open-wc.org/docs/testing/testing-package/.
 - https://luixaviles.com/2020/12/testing-web-components-karma-mocha-chai-typescript/ (GitHub: https://github.com/luixaviles/litelement-website)
 - BioWC Scatter Plot component: `packages/biowc-scatter/test/biowc-scatter.test.ts`.
+- BioWC Pathway component: https://github.com/kusterlab/biowc-pathwaygraph/blob/main/test/biowc-pathwaygraph.test.ts
 
 In addition to the `@open-wc/testing` package, we use [Playwright](https://playwright.dev/) to run your tests in different browsers. Actually, you could also use Playwright to write full-fledged end-to-end tests, so we are not using all of its features here.  
 
