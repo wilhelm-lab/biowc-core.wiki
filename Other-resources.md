@@ -14,3 +14,5 @@
 # Other Javascript plotting libraries
 
 - https://www.highcharts.com/
+- https://plotly.com/javascript/
+- https://d3js.org/
